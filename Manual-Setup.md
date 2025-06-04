@@ -44,7 +44,6 @@ cd mirumoji
         MODAL_TOKEN_ID=***
         MODAL_TOKEN_SECRET=***
         ```
-3.
 ## Running the Application
 
 1.  **Open your terminal or command prompt.**
