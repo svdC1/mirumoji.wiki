@@ -21,15 +21,17 @@ using your local GPU.
 
 ## Setup Instructions
 
-1.  **Download [`docker-compose.yaml`](https://github.com/svdC1/mirumoji_open_front/blob/main/docker-compose.yaml):**
-
-    -   Download the `docker-compose.yaml` file from this GitHub release and place it in a new, empty directory on your computer (e.g., `my-app-local`).
+1.  **Clone the Repository**
+```bash
+git clone https://github.com/svdC1/mirumoji.git
+cd mirumoji
+```
 
 2.  **Create an Environment File for the API Keys:**
 
     -   The backend service requires an OpenAI API Key for any GPT-related tasks._If you don't have one you can create it at [OpenAI's API Dashboard](https://platform.openai.com/settings/organization/api-keys)_
-    -   **IMPORTANT:** If you choose to run without a local GPU, [`MODAL`](https://modal.com), you'll need to insert your `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` into the `.env` file as well.
-    -   In the same directory where you saved `docker-compose.yaml`, create a new file named `.env`.
+    -   **IMPORTANT:** If you choose to run without a local GPU, using [`MODAL`](https://modal.com), you'll need to insert your `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` into the `.env` file as well.
+    -   In the same repository root, create a new file named `.env`.
     -   Open the `.env` file with a text editor and add your API keys as follows:
 
         ```env
@@ -42,19 +44,24 @@ using your local GPU.
         MODAL_TOKEN_ID=***
         MODAL_TOKEN_SECRET=***
         ```
-
+3.
 ## Running the Application
 
 1.  **Open your terminal or command prompt.**
-2.  **Navigate to the directory** where you saved `docker-compose.yaml` and created the `.env` file.
-3.  **Start the application by running:**
+2.  **Navigate to the repo directory**
+3.  **Run the following commands based on your setup choice:**
 
+    - CPU + Modal
     ```bash
-    docker-compose up -d
+    docker compose -f compose/docker-compose.cpu.yaml up -d
+    ```
+    - Local GPU
+    ```bash
+    docker compose -f compose/docker-compose.gpu.yaml up -d
     ```
 
     -   This command will download the necessary Docker images (if you don't have them already), build the containers, and start them in detached mode (`-d`), meaning they will run in the background.
-    -   The first time you run this, downloading the images might take a few minutes depending on your internet connection.
+    -   The first time you run this, downloading the images might take a while, especially the GPU backend image, depending on your internet connection.
 
 ## Accessing the Application
 
@@ -73,21 +80,26 @@ Once the containers are running:
 To stop the application and remove the containers:
 
 1.  **Open your terminal or command prompt.**
-2.  **Navigate to the same directory** where your `docker-compose.yaml` file is located.
+2.  **Navigate to the repo directory**
 3.  **Run the command:**
 
+    - CPU + Modal
     ```bash
-    docker-compose down
+    docker compose -f compose/docker-compose.cpu.yaml down
+    ```
+    - Local GPU
+    ```bash
+    docker compose -f compose/docker-compose.gpu.yaml down
     ```
 
-    -   This command will stop and remove the containers. If you also want to remove the volumes (like the `jamdict_data` and `huggingface_cache` that might store downloaded models/databases to speed up subsequent starts), you can use `docker-compose down -v`.
+    -   This command will stop and remove the containers. If you also want to remove the volumes (Application cache to speed up subsequent runs and your database/files), you can attach the `-v` flag at the end of the command.
 
 ## Troubleshooting
 
 -   **Port Conflicts:**
-    -   If you see errors about ports already being in use (e.g., port `4173` or `8000`), it means another application on your system is using that port. You can either stop the other application or modify the port mappings in the `docker-compose.yaml` file (e.g., change `"4173:4173"` to `"YOUR_NEW_PORT:4173"`).
+    -   If you see errors about ports already being in use (e.g., port `4173` or `8000`), it means another application on your system is using that port. You can either stop the other application or modify the port mappings in the specific docker compose file you’re running (e.g., change `"4173:80"` to `"YOUR_NEW_PORT:80"`).
 -   **Docker Not Running:** Ensure the Docker service/daemon is running on your system.
--   **GPU Issues (Backend):** If you encounter issues with the backend and GPU acceleration, double-check your NVIDIA driver installation and that the NVIDIA Container Toolkit is correctly set up. You can check Docker's access to the GPU by running:
+-   **GPU Issues (Backend):** If you encounter issues with the backend and GPU acceleration, double-check your NVIDIA driver installation and that the NVIDIA Container Toolkit is correctly set up. You can check Docker's access to the GPU by running this test image:
 
 ```bash
 docker run --rm --gpus all nvidia/cuda:12.3.2-base-ubuntu22.04 nvidia-smi
@@ -96,4 +108,4 @@ docker run --rm --gpus all nvidia/cuda:12.3.2-base-ubuntu22.04 nvidia-smi
 ---
 
 -   **Enjoy using Mirumoji !**
--   **If you encounter any issues not covered here, please check the main project repository for support or open an issue there.**
+-   **If you encounter any issues not covered here, please check the Wiki and Discussions for support or open an issue in the repository.**
