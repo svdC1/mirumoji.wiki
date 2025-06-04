@@ -20,7 +20,7 @@ This guide will help you get the Mirumoji application running on your system.
 
 The executables already include the necessary Python environment to run the launcher and are more convenient.
 
-> 1 - **Download the Launcher:**
+### 1 - **Download the Launcher:**
 >   *   Go to [`Releases`](https://github.com/svdC1/mirumoji/releases)
 >   *   Find the latest release.
 >   *   Download the executable for your operating system:
@@ -29,7 +29,7 @@ The executables already include the necessary Python environment to run the laun
 >       *   **Linux:** `mirumoji-launcher-linux`
 >   *   Save the downloaded file to a convenient location on your computer.
 
->  2 - **Make the Launcher Executable (macOS and Linux only):**
+### 2 - **Make the Launcher Executable (macOS and Linux only):**
 >   *   **macOS:**
 >        1.  Open the Terminal application.
 >        2.  Navigate to the directory where you saved the launcher. For example, if it's on your Desktop:
@@ -48,7 +48,7 @@ The executables already include the necessary Python environment to run the laun
 >            chmod +x mirumoji-launcher-linux
 >            ```
 
-> 3 - **Run the Launcher:**
+### 3 - **Run the Launcher:**
 >    *   **Windows:**
 >        1.  Open Command Prompt or PowerShell.
 >        2.  Navigate to the directory where you saved `mirumoji-launcher-windows.exe`.
@@ -68,7 +68,7 @@ The executables already include the necessary Python environment to run the laun
 >            ./mirumoji-launcher-linux launch
 >            ```
 
-> 4 - **`.env` Configuration File:**
+### 4 - **Configure `.env` File:**
 >    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`. This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
 >    *   **Required for all setups:**
 >        *   `OPENAI_API_KEY=your_openai_api_key_here`
@@ -76,7 +76,7 @@ The executables already include the necessary Python environment to run the laun
 >        *   `MODAL_TOKEN_ID=your_modal_token_id_here`
 >        *   `MODAL_TOKEN_SECRET=your_modal_token_secret_here`
 
-> 5 - **Follow On-Screen Instructions:**
+### 5 - **Follow On-Screen Instructions:**
 >    The launcher will guide you through the rest of the setup process:
 >    *   It will clone the main Mirumoji application files into a `mirumoji_workspace` folder.
 >    *   It will ask if you want to build Docker images locally or use pre-built ones.
@@ -84,10 +84,10 @@ The executables already include the necessary Python environment to run the laun
 >    *   It will check for a necessary `.env` configuration file and guide you if it's missing or incomplete.
 
 
-> 6 - **Starting Services:**
+### 6 - **Starting Services:**
 >    Once configured, the launcher will start the Mirumoji Docker services.
 
-> 7 - **Managing Services:**
+### 7 - **Managing Services:**
 > After services have started you can manage them in the `Containers` section of your Docker Desktop application.
 ---
 
@@ -100,21 +100,22 @@ If you don't want to download and run the executables, you can run `launch.py` w
 > Git and Docker, see Option 1 prerequisites.
 
 
-> 1 - **Clone Repository**
+### 1 - **Clone Repository**
 >    ```bash
 >    git clone https://github.com/svdC1/mirumoji.git
 >    cd mirumoji 
 >    ```
 
-> 2 -  **Install Dependencies:**
+### 2 -  **Install Dependencies:**
 >    Install the necessary Python packages:
 >    ```bash
 >    pip install -r requirements.txt
 >    ```
 
-> 3 - **View `.env` file configuration at option 1.**
+> 3 - **Configure `.env` File:**
+> See Step 4 of Option 1.
 
-> 4 - **Run the Launcher Script:**
+### 4 - **Run the Launcher Script:**
 >    ```bash
 >    python launcher.py launch
 >    ```
