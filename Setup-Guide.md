@@ -1,11 +1,7 @@
-# Launcher Script
+# Overview
 This guide will help you get the Mirumoji application running on your system.
 
-> Option 1 - **Using Pre-built Executables:** Download a ready-to-run launcher for your operating system.
-
-> Option 2 - **Running the Python Script Directly:** Run the `launcher.py` script using your own Python environment.
-
-**System Prerequisites**
+## **System Prerequisites**
 
 > **Git:** The launcher uses Git to fetch the application files. [`Download Git`](https://git-scm.com/downloads).
 
@@ -14,11 +10,26 @@ This guide will help you get the Mirumoji application running on your system.
 >   *   [`Download Docker Desktop for macOS`](https://www.docker.com/products/docker-desktop/)
 >   *   For Linux, follow the official Docker Engine installation guide for your distribution, (for example on Ubuntu : [`Install Docker Engine on Ubuntu`](https://docs.docker.com/engine/install/ubuntu/)). Ensure the Docker daemon is running.
 
+## Security Considerations
+
+> Since this is a bundled application program, it's common to have securities concerns regarding what exactly it is executing. This has been bundled as an executable mainly for the sake of convenience, so that you don't have to manually find which `docker-compose` file is suitable for the version you want to run, look up docker build and compose commands, etc.
+
+ - **Option 1**
+
+> The executables for the various OSes are created in a [`GitHub Actions Runner`](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners) with [`PyInstaller`](https://github.com/pyinstaller/pyinstaller) and the code used to create them can be found in this repository at [`.github/workflows/build_release.yaml`](https://github.com/svdC1/mirumoji/blob/main/.github/workflows/build_release.yaml). All the executable does is execute the [`launcher.py`](https://github.com/svdC1/mirumoji/blob/main/launcher.py) file, like Option 2, with the added convenience that you don't need to have python, or the two python dependencies the script needs, installed in order to run it.
+
+> If you would like this added convenience of the executable, you can find instructions for your specific platform at the section `Option 1` below.
+
+
+ - **Option 2**
+
+> If you prefer to not use the executable, you can still run the `launcher.py` script with your own Python environment by following the instructions detailed below in the section `Option 2`
+
+ - **Manual Setup**
+> If you prefer to download the specific `docker-compose` file for the version you want to run and use it to build the containers directly, you can follow the instructions provided at the page linked in the `Manual Setup` section below.
 ---
 
 ## Option 1
-
-The executables already include the necessary Python environment to run the launcher and are more convenient.
 
 ### 1 - **Download the Launcher:**
 >   *   Go to [`Releases`](https://github.com/svdC1/mirumoji/releases)
@@ -93,13 +104,6 @@ The executables already include the necessary Python environment to run the laun
 
 ## Option 2
 
-If you don't want to download and run the executables, you can run `launch.py` with your own Python environment.
-
-> **Prerequisites:**
-> Python 3.11 or compatible.
-> Git and Docker, see Option 1 prerequisites.
-
-
 ### 1 - **Clone Repository**
 >    ```bash
 >    git clone https://github.com/svdC1/mirumoji.git
@@ -125,7 +129,7 @@ If you don't want to download and run the executables, you can run `launch.py` w
 
 > Once the containers are running the application will be live in your [localhost](http://localhost:4173) at port `4173`.
 
-> You can access it from any device inside your local network using your computer's IP address followed by the `:4173` port.
+> You can access it from any device inside your local network using your computer's [`IPv4 address`](https://geekflare.com/consumer-tech/find-ip-address-of-windows-linux-mac-and-website/) followed by the `:4173` port.
 ---
 # Manual Setup
 > Please refer to the [`Manual Setup`](https://github.com/svdC1/mirumoji/wiki/Manual-Setup) Page
