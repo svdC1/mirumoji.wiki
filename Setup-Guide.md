@@ -121,14 +121,9 @@ If you don't want to download and run the executables, you can run `launch.py` w
 ---
 ## Accessing the Application
 
-Once the containers are running:
+> Once the containers are running the application will be live in your [localhost](http://localhost:4173) at port `4173`.
 
--   **Frontend Application:**
-    -   Open your web browser and go to you [localhost](http://localhost:4173) at port `4173` where VITE will serve the application in build preview mode.
--   **Backend API (Direct Access):**
-    -   The backend API will be accessible at your [localhost](http://localhost:8000) at port `8000` where uvicorn will deploy the API.
-    -   The frontend application is configured to communicate with the backend automatically.
-    -   If you want to check if the backend is running correctly you can access the [`/health/status`](http://localhost:8000/health/status) endpoint, where you should see the following `JSON` response: `{'status':'ok'}`
+> You can access it from any device inside your local network using your computer's IP address followed by the `:4173` port.
 ---
 # Manual Setup
 > Please refer to the [`Manual Setup`](https://github.com/svdC1/mirumoji/wiki/Manual-Setup) Page
