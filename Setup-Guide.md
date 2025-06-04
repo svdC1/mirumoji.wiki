@@ -67,6 +67,7 @@ The executables already include the necessary Python environment to run the laun
 >            ```bash
 >            ./mirumoji-launcher-linux launch
 >            ```
+
 > 4 - **`.env` Configuration File:**
 >    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`. This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
 >    *   **Required for all setups:**
