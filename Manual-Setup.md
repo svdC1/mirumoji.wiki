@@ -1,5 +1,3 @@
-# Run Mirumoji Locally with Docker Compose
-
 This guide explains how to run Mirumoji on your local machine using Docker Compose. This setup uses pre-built Docker images for both the frontend and backend services, which will be pulled from GitHub Container Registry (ghcr.io).
 
 ## Prerequisites
