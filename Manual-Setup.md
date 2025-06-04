@@ -5,8 +5,8 @@ This guide explains how to run Mirumoji on your local machine using Docker Compo
 Before you begin, ensure you have the following installed on your system:
 
 -   **Docker and Docker Compose:**
-    -   **Windows/macOS:** Install [Docker Desktop](https://www.docker.com/products/docker-desktop/). It includes Docker Compose.
-    -   **Linux:** Install [Docker Engine](https://docs.docker.com/engine/install/) and then [Docker Compose](https://docs.docker.com/compose/install/).
+    -   **Windows/macOS:** Install [`Docker Desktop`](https://www.docker.com/products/docker-desktop/). It includes Docker Compose.
+    -   **Linux:** Install [`Docker Engine`](https://docs.docker.com/engine/install/) and then [`Docker Compose`](https://docs.docker.com/compose/install/).
 
 ### _When Running With Local GPU_
 
@@ -17,7 +17,7 @@ using your local GPU.
 
 -   **NVIDIA Drivers:** Ensure you have the latest NVIDIA drivers installed for your operating system.
 
--   **NVIDIA Container Toolkit:** Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). This allows Docker containers to access your NVIDIA GPU.
+-   **NVIDIA Container Toolkit:** Install the [`NVIDIA Container Toolkit`](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). This allows Docker containers to access your NVIDIA GPU.
 
 ## Setup Instructions
 
@@ -29,7 +29,7 @@ cd mirumoji
 
 2.  **Create an Environment File for the API Keys:**
 
-    -   The backend service requires an OpenAI API Key for any GPT-related tasks._If you don't have one you can create it at [OpenAI's API Dashboard](https://platform.openai.com/settings/organization/api-keys)_
+    -   The backend service requires an OpenAI API Key for any GPT-related tasks._If you don't have one you can create it at [`OpenAI's API Dashboard`](https://platform.openai.com/settings/organization/api-keys)_
     -   **IMPORTANT:** If you choose to run without a local GPU, using [`MODAL`](https://modal.com), you'll need to insert your `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` into the `.env` file as well.
     -   In the same repository root, create a new file named `.env`.
     -   Open the `.env` file with a text editor and add your API keys as follows:
@@ -67,9 +67,9 @@ cd mirumoji
 Once the containers are running:
 
 -   **Frontend Application:**
-    -   Open your web browser and go to you [localhost](http://localhost:4173) at port `4173` where VITE will serve the application in build preview mode.
+    -   Open your web browser and go to you [`localhost`](http://localhost:4173) at port `4173` where VITE will serve the application in build preview mode.
 -   **Backend API (Direct Access):**
-    -   The backend API will be accessible at your [localhost](http://localhost:8000) at port `8000` where uvicorn will deploy the API.
+    -   The backend API will be accessible at your [`localhost`](http://localhost:8000) at port `8000` where uvicorn will deploy the API.
     -   The frontend application is configured to communicate with the backend automatically.
     -   If you want to check if the backend is running correctly you can access the [`/health/status`](http://localhost:8000/health/status) endpoint, where you should see the following `JSON` response: `{'status':'ok'}`
 
