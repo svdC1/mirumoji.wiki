@@ -1,5 +1,4 @@
-# Mirumoji Launcher Setup Guide
-
+# Launcher Script
 This guide will help you get the Mirumoji application running on your system.
 
 > Option 1 - **Using Pre-built Executables:** Download a ready-to-run launcher for your operating system.
@@ -120,5 +119,7 @@ If you don't want to download and run the executables, you can run `launch.py` w
 >    ```
 
 ---
-
+# Manual Setup
+> Please refer to the [`Manual Setup`](https://github.com/svdC1/mirumoji/wiki/Manual-Setup) Page
+---
 If you encounter any issues, please feel free to open an issue.
