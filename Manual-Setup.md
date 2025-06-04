@@ -67,6 +67,7 @@ Once the containers are running:
     -   The frontend application is configured to communicate with the backend automatically.
     -   If you want to check if the backend is running correctly you can access the [`/health/status`](http://localhost:8000/health/status) endpoint, where you should see the following `JSON` response: `{'status':'ok'}`
 
+> You can access it from any device inside your local network using your computer's IP address followed by the `:4173` port for the frontend.
 ## Stopping the Application
 
 To stop the application and remove the containers:
