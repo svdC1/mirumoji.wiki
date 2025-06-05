@@ -117,7 +117,7 @@ This guide will help you get the Mirumoji application running on your system.
 >    ```
 
 ### 3 - **Configure `.env` File**
-> See Step 4 of Option 1.
+> See `Step 3` of `Option 1`.
 
 ### 4 - **Run the Launcher Script**
 >    ```bash
