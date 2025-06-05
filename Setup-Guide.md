@@ -59,7 +59,15 @@ This guide will help you get the Mirumoji application running on your system.
 >            chmod +x mirumoji-launcher-linux
 >            ```
 
-### 3 - **Run the Launcher**
+### 3 - **Configure `.env` File**
+>    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`. This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
+>    *   **Required for all setups:**
+>        *   `OPENAI_API_KEY=your_openai_api_key_here`
+>    *   **Required if NOT using local GPU (i.e., CPU-only mode with Modal for GPU tasks):**
+>        *   `MODAL_TOKEN_ID=your_modal_token_id_here`
+>        *   `MODAL_TOKEN_SECRET=your_modal_token_secret_here`
+
+### 4 - **Run the Launcher**
 >    *   **Windows:**
 >        1.  Open Command Prompt or PowerShell.
 >        2.  Navigate to the directory where you saved `mirumoji-launcher-windows.exe`.
@@ -78,14 +86,6 @@ This guide will help you get the Mirumoji application running on your system.
 >            ```bash
 >            ./mirumoji-launcher-linux launch
 >            ```
-
-### 4 - **Configure `.env` File**
->    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`. This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
->    *   **Required for all setups:**
->        *   `OPENAI_API_KEY=your_openai_api_key_here`
->    *   **Required if NOT using local GPU (i.e., CPU-only mode with Modal for GPU tasks):**
->        *   `MODAL_TOKEN_ID=your_modal_token_id_here`
->        *   `MODAL_TOKEN_SECRET=your_modal_token_secret_here`
 
 ### 5 - **Follow On-Screen Instructions**
 >    The launcher will guide you through the rest of the setup process:
@@ -116,7 +116,7 @@ This guide will help you get the Mirumoji application running on your system.
 >    pip install -r requirements.txt
 >    ```
 
-> 3 - **Configure `.env` File**
+### 3 - **Configure `.env` File**
 > See Step 4 of Option 1.
 
 ### 4 - **Run the Launcher Script**
