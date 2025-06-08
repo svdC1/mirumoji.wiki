@@ -46,11 +46,11 @@ https://curly‑iguana‑27.share.zrok.io
 
 Leave this terminal **open** while you need access from other devices.
 
-### Access From Any Device
+## Access From Any Device
 1. Open the URL
 2. Enter the **username** and **password** you chose.
 
-With this you have a password protected working HTTPS which is accessible even outside your local network. The free tier allows **5 GB of traffic per 24 h** and auto‑resets each day. You can check your usage at the [`Zrok Dashboard`](https://myzrok.io/dashboard)
+> With this you have a password protected working HTTPS which is accessible even outside your local network. The free tier allows **5 GB of traffic per 24 h** and auto‑resets each day. You can check your usage at the [`Zrok Dashboard`](https://myzrok.io/dashboard)
 
 ---
 
