@@ -72,7 +72,7 @@ zrok share public 4173 --basic-auth user:pass
 ### Access From Any Device
 
 > Open the URL
-> Enter the `**username**` and `**password**` you chose.
+> Enter the `username` and `password` you chose.
 
 > With this you have a password protected, working HTTPS which is accessible even outside your local network. The free tier allows **5 GB of traffic per 24 h** and auto‑resets each day. You can check your usage at the [`Zrok Dashboard`](https://myzrok.io/dashboard)
 
