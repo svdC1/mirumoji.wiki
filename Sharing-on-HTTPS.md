@@ -1,15 +1,20 @@
 
 # Using Zrok To Create an HTTPS URL
 
-> Even though the application is already available at your computer's IPv4 at port 4173, since the Nginx server is configured only with HTTP, the connection will be deemed unsafe by browsers when you're accessing it outside of your localhost, as in other devices in the network.
+### When do I need to do this ?
 
-> This breaks fundamental functionality like recording audio for transcription and saving clips from the video player because browsers will hide the APIs the frontend uses for these features in unsafe connections. Specifically, the [`getUserMedia`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) and the [`HTMLMediaElement.captureStream`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/captureStream) which are used for accessing your device's microphone and to record the clip of the currently playing video respectively.
+> You will need to do this if you want to access the `Clip Saving` functionality and when you want to `Record Audio via Stream` directly on the application **while accessing it on a different device in your network through your computer's IPv4**. The `Transcribe` page can still work without doing this but you'll have to provide an audio file, or use the `Record Video` functionality on IOS, for example, when clicking the `Upload File` button.
 
-> The solution is to use HTTPS to make the connection safe when you want to access the application from another device. There are numerous services you can use to achieve this without much extra configuration, but we recommend [`Zrok`](https://zrok.io/) since it's open-source and offers a fast and efficient SaaS implementation with 5Gb of traffic free per day which works on all platforms.
+### Why is this necessary ?
 
-> Zrok also offers you the ability to run a completely self-hosted version of the application if you don't want to use the SaaS. Since the free quota of 5Gb per day is more than enough for most users and for the sake of simplicity, this guide instructs you on running the SaaS pre-configured version. If you'd like to set up the self-hosted version on your own you can access their [`Self Hosting Guides`](https://docs.zrok.io/docs/category/self-hosting/)
+> Even though the application is already available at your computer's IPv4 at port 4173, **since the Nginx server is configured only with HTTP, the connection will be deemed unsafe by browsers when you're accessing it outside of your localhost**, as in other devices in the network. **This breaks fundamental functionality like recording audio for transcription and saving clips from the video player** because browsers will hide the APIs the frontend uses for these features in unsafe connections. Specifically, the [`getUserMedia`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) and the [`HTMLMediaElement.captureStream`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/captureStream) **which are used for accessing your device's microphone and to record the clip of the currently playing video respectively.**
 
-> Below is a guide to setting it up on your machine after you have the application running in Docker.
+### Proposed Solution
+
+> The solution is to **use HTTPS to make the connection safe when you want to access the application from another device**. There are numerous services you can use to achieve this without much extra configuration, but we recommend **[`Zrok`](https://zrok.io/) since it's open-source and offers a fast and efficient SaaS implementation with 5Gb of traffic free per day which works on all platforms.**
+
+### Self Hosting (Optional)
+> Zrok also **offers you the ability to run a completely self-hosted version of the application if you don't want to use the SaaS**. Since the free quota of 5Gb per day is more than enough for most users, and for the sake of simplicity, **this guide instructs you on running the SaaS pre-configured version. If you'd like to set up the self-hosted version on your own you can access their [`Self Hosting Guides`](https://docs.zrok.io/docs/category/self-hosting/)**
 
 ---
 
