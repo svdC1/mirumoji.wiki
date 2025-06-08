@@ -45,8 +45,9 @@
    ```
 
 ---
+## Starting the Service
 
-## Start a Share with Basic‑Auth
+### Start a Share with Basic‑Auth
 > By running the command below, Zrok will proxy all requests between the generated HTTPS website, which devices like IOS can trust automatically and expose the APIs the frontend needs.
 
 ```bash
@@ -68,7 +69,7 @@ zrok share public 4173 --basic-auth user:pass
 
 > Leave this terminal **open** while you need access from other devices.
 
-## Access From Any Device
+### Access From Any Device
 
 > Open the URL
 > Enter the `**username**` and `**password**` you chose.
@@ -77,7 +78,7 @@ zrok share public 4173 --basic-auth user:pass
 
 ---
 
-## Stop Sharing
+## Stopping the Service
 
 > Press **Ctrl +C** in the zrok window. The link stops working instantly. Run the share command again any time to get a fresh URL.
 
