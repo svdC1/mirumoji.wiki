@@ -1,11 +1,13 @@
 
 # Using Zrok To Create an HTTPS URL
 
-> Even though the application is already available at your computer's IPv4 at port 4173, since the Nginx server is configured only with HTTP, the connection will be deemed unsafe by browsers.
+> Even though the application is already available at your computer's IPv4 at port 4173, since the Nginx server is configured only with HTTP, the connection will be deemed unsafe by browsers when you're accessing it outside of your localhost, as in other devices in the network.
 
-> This breaks fundamental functionality like recording audio for transcription and saving clips from the video player because browsers will hide the APIs the frontend uses for these features in unsafe connections.
+> This breaks fundamental functionality like recording audio for transcription and saving clips from the video player because browsers will hide the APIs the frontend uses for these features in unsafe connections. Specifically, the [`getUserMedia`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) and the [`HTMLMediaElement.captureStream`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/captureStream) which are used for accessing your device's microphone and to record the clip of the currently playing video respectively.
 
 > The solution is to use HTTPS to make the connection safe when you want to access the application from another device. There are numerous services you can use to achieve this without much extra configuration, but we recommend [`Zrok`](https://zrok.io/) since it's open-source and offers a fast and efficient SaaS implementation with 5Gb of traffic free per day which works on all platforms.
+
+> Zrok also offers you the ability to run a completely self-hosted version of the application if you don't want to use the SaaS. Since the free quota of 5Gb per day is more than enough for most users and for the sake of simplicity, this guide instructs you on running the SaaS pre-configured version. If you'd like to set up the self-hosted version on your own you can access their [`Self Hosting Guides`](https://docs.zrok.io/docs/category/self-hosting/)
 
 > Below is a guide to setting it up on your machine after you have the application running in Docker.
 
@@ -40,19 +42,19 @@
 ---
 
 ## Start a Share with Basic‑Auth
-> By running the command below, Zrok will proxy all requests between the generated HTTPS website, which devices like IOS can trust automatically and expose the API’s the frontend needs.
+> By running the command below, Zrok will proxy all requests between the generated HTTPS website, which devices like IOS can trust automatically and expose the APIs the frontend needs.
 
 ```bash
 # Replace user:pass with any credentials you like
 zrok share public 4173 --basic-auth user:pass
 ```
 
-> Setting up this `user` and `password` is optional. However, even the URL is random and the chance of it getting accidentally found out by someone on the internet is minimal. This extra step to dismiss snoopers is recommended since the app will be live.
+> Setting up this `user` and `password` is optional. However, even though the URL is random and the chance of it accidentally getting found out by someone on the internet is minimal, this extra step to dismiss snoopers is recommended since the app will be globally available.
 
 > The command will give you a random URL like `https://curly‑iguana‑27.share.zrok.io
 ` which you can access from anywhere.
 
-> The first time you access you’ll see a Zrok page called an `Interstitial` which is there for safety and to warn users that this is a Zrok Proxy. You can just click a button to dismiss it.
+> The first time you access you’ll see a Zrok page called an [`Interstitial`](https://docs.zrok.io/docs/guides/self-hosting/interstitial-page/) which is there for safety and to warn users that this is a Zrok Proxy. You can just click a button to dismiss it.
 
 > After that, you’ll be prompted for you `user` and `password` you set up in the last step.
 
@@ -62,14 +64,16 @@ zrok share public 4173 --basic-auth user:pass
 > Leave this terminal **open** while you need access from other devices.
 
 ## Access From Any Device
+
 > Open the URL
 > Enter the `**username**` and `**password**` you chose.
 
-> With this you have a password protected working HTTPS which is accessible even outside your local network. The free tier allows **5 GB of traffic per 24 h** and auto‑resets each day. You can check your usage at the [`Zrok Dashboard`](https://myzrok.io/dashboard)
+> With this you have a password protected, working HTTPS which is accessible even outside your local network. The free tier allows **5 GB of traffic per 24 h** and auto‑resets each day. You can check your usage at the [`Zrok Dashboard`](https://myzrok.io/dashboard)
 
 ---
 
 ## Stop Sharing
+
 > Press **Ctrl +C** in the zrok window. The link stops working instantly. Run the share command again any time to get a fresh URL.
 
 ---
