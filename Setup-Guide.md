@@ -130,6 +130,9 @@ This guide will help you get the Mirumoji application running on your system.
 > Once the containers are running the application will be live in your [localhost](http://localhost:4173) at port `4173`.
 
 > You can access it from any device inside your local network using your computer's [`IPv4 address`](https://geekflare.com/consumer-tech/find-ip-address-of-windows-linux-mac-and-website/) followed by the `:4173` port.
+
+> Some functionality might be unavailable when accessing from other devices using HTTP. You can fix this quickly by sharing the application from your localhost over HTTPS. To do this refer to the guide in [`Sharing on HTTPS`](https://github.com/svdC1/mirumoji/wiki/Sharing-on-HTTPS).
+
 ---
 # Manual Setup
 > Please refer to the [`Manual Setup`](https://github.com/svdC1/mirumoji/wiki/Manual-Setup) Page
