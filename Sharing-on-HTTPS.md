@@ -1,5 +1,5 @@
 
-# Using Zrok To Create a HTTPS URL
+# Using Zrok To Create an HTTPS URL
 
 > Even though the application is already available at your computer's IPv4 at port 4173, since the Nginx server is configured only with HTTP, the connection will be deemed unsafe by browsers.
 
