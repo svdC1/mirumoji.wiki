@@ -23,7 +23,7 @@
 
 > open the [`Zrok Website`](https://docs.zrok.io/docs/getting-started). You can read information about the service there and find the download and instructions for your system. 
 
-### Create a Free Account:**
+### **Create a Free Account:**
 
 > In the [`Getting Started`](https://docs.zrok.io/docs/getting-started) page, you’ll see options for Self-Hosting the service or using the SaaS implementation. This guide is for the SaaS implementation. Click on [`Create an Account`](https://myzrok.io/)
 
