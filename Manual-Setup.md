@@ -74,6 +74,8 @@ Once the containers are running:
     -   If you want to check if the backend is running correctly you can access the [`/health/status`](http://localhost:8000/health/status) endpoint, where you should see the following `JSON` response: `{'status':'ok'}`
 
 > You can access it from any device inside your local network using your computer's [`IPv4 address`](https://geekflare.com/consumer-tech/find-ip-address-of-windows-linux-mac-and-website/) followed by the `:4173` port for the frontend.
+
+> Some functionality might be unavailable when accessing from other devices using HTTP. You can fix this quickly by sharing the application from your localhost over HTTPS. To do this refer to the guide in [`Sharing on HTTPS`](https://github.com/svdC1/mirumoji/wiki/Sharing-on-HTTPS)
 ## Stopping the Application
 
 To stop the application and remove the containers:
