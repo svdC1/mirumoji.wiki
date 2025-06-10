@@ -18,27 +18,25 @@ This guide will help you get the Mirumoji application running on your system.
 
 > The executables for the various OSes are created in a [`GitHub Actions Runner`](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners) with [`PyInstaller`](https://github.com/pyinstaller/pyinstaller) and the code used to create them can be found in this repository at [`.github/workflows/build_release.yaml`](https://github.com/svdC1/mirumoji/blob/main/.github/workflows/build_release.yaml). All the executable does is execute the [`launcher.py`](https://github.com/svdC1/mirumoji/blob/main/launcher.py) file, like Option 2, with the added convenience that you don't need to have python, or the two python dependencies the script needs, installed in order to run it.
 
-> If you would like this added convenience of the executable, you can find instructions for your specific platform at the section `Option 1` below.
+> If you would like this added convenience of the executable, you can find instructions for your specific platform at the section [`Option 1`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#option-1) below.
 
 
  - **Option 2**
 
-> If you prefer to not use the executable, you can still run the `launcher.py` script with your own Python environment by following the instructions detailed below in the section `Option 2`
+> If you prefer to not use the executable, you can still run the `launcher.py` script with your own Python environment by following the instructions detailed below in the section [`Option 2`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#option-2)
 
  - **Manual Setup**
-> If you prefer to download the specific `docker-compose` file for the version you want to run and use it to build the containers directly, you can follow the instructions provided at the page linked in the `Manual Setup` section below.
+> If you prefer to download the specific `docker-compose` file for the version you want to run and use it to build the containers directly, you can follow the instructions provided at the page linked in the [`Manual Setup`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#manual-setup) section below.
 ---
 
 ## Option 1
 
 ### 1 - **Download the Launcher**
->   *   Go to [`Releases`](https://github.com/svdC1/mirumoji/releases)
->   *   Find the latest release.
->   *   Download the executable for your operating system:
->       *   **Windows:** `mirumoji-launcher-windows.exe`
->       *   **macOS:** `mirumoji-launcher-macos`
->       *   **Linux:** `mirumoji-launcher-linux`
->   *   Save the downloaded file to a convenient location on your computer.
+>   *   Download the executable for your operating system and place somewhere convenient
+>       *   **Windows:** [`mirumoji-launcher-windows.exe`](https://github.com/svdC1/mirumoji/releases/latest/download/mirumoji-launcher-windows.exe)
+>       *   **macOS:** [`mirumoji-launcher-macos`](https://github.com/svdC1/mirumoji/releases/latest/download/mirumoji-launcher-macos)
+>       *   **Linux:** [`mirumoji-launcher-linux`](https://github.com/svdC1/mirumoji/releases/latest/download/mirumoji-launcher-linux)
+
 
 ### 2 - **Make the Launcher Executable (macOS and Linux only)**
 >   *   **macOS:**
@@ -60,12 +58,20 @@ This guide will help you get the Mirumoji application running on your system.
 >            ```
 
 ### 3 - **Configure `.env` File**
->    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`. This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
+>    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`.
+
+>    This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
+
 >    *   **Required for all setups:**
->        *   `OPENAI_API_KEY=your_openai_api_key_here`
->    *   **Required if NOT using local GPU (i.e., CPU-only mode with Modal for GPU tasks):**
->        *   `MODAL_TOKEN_ID=your_modal_token_id_here`
->        *   `MODAL_TOKEN_SECRET=your_modal_token_secret_here`
+>        ```bash
+>        OPENAI_API_KEY=***
+>        ```
+
+>    *   **Required For CPU Version:**
+>        ```bash
+>        MODAL_TOKEN_ID=***
+>        MODAL_TOKEN_SECRET=***
+>        ```
 
 ### 4 - **Run the Launcher**
 >    *   **Windows:**
@@ -93,6 +99,7 @@ This guide will help you get the Mirumoji application running on your system.
 >    *   It will ask if you want to build Docker images locally or use pre-built ones.
 >    *   It will ask if you want to use a GPU-accelerated backend (NVIDIA GPU required for this option).
 >    *   It will check for a necessary `.env` configuration file and guide you if it's missing or incomplete.
+>    *   It will discover and print you machine's local IPv4 address which is needed to validate the HTTPS certificate.
 
 
 ### 6 - **Starting Services**
@@ -117,7 +124,7 @@ This guide will help you get the Mirumoji application running on your system.
 >    ```
 
 ### 3 - **Configure `.env` File**
-> See `Step 3` of `Option 1`.
+> See [`Step 3`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#3---configure-env-file) of [`Option 1`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#option-1).
 
 ### 4 - **Run the Launcher Script**
 >    ```bash
@@ -127,11 +134,11 @@ This guide will help you get the Mirumoji application running on your system.
 ---
 ## Accessing the Application
 
-> Once the containers are running the application will be live in your [localhost](http://localhost:4173) at port `4173`.
+> Once the containers are running the application will be live in your [localhost](https://localhost) over HTTPS.
 
-> You can access it from any device inside your local network using your computer's [`IPv4 address`](https://geekflare.com/consumer-tech/find-ip-address-of-windows-linux-mac-and-website/) followed by the `:4173` port.
+> You can access it from any device inside your local network by accessing your computer's local [`IPv4 address`](https://geekflare.com/consumer-tech/find-ip-address-of-windows-linux-mac-and-website/) over HTTPS.
 
-> Some functionality might be unavailable when accessing from other devices using HTTP. You can fix this quickly by sharing the application from your localhost over HTTPS. To do this refer to the guide in [`Sharing on HTTPS`](https://github.com/svdC1/mirumoji/wiki/Sharing-on-HTTPS).
+> On the first time access on any device, the browser will display a security warning because the HTTPS certificate is [`self-signed`](https://www.keyfactor.com/blog/self-signed-certificate-risks/). This presents very little risk since the application runs entirely inside your system and is only available inside your local network. To learn more about this you can follow the link provided on `self-signed`.
 
 ---
 # Manual Setup
