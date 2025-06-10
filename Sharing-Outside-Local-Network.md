@@ -47,7 +47,7 @@
 
 ```bash
 # Replace user:pass with any credentials you like
-zrok share public 4173 --basic-auth user:pass
+zrok share public 443 --basic-auth user:pass
 ```
 
 > Setting up this `user` and `password` is optional. However, even though the URL is random and the chance of it accidentally getting found out by someone on the internet is minimal, this extra step to dismiss snoopers is recommended since the app will be globally available.
