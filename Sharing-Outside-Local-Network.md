@@ -6,7 +6,7 @@
 
 ### Proposed Solution
 
-> There are many ways you can expose the application through the internet, This guide instructs on setting it up with **[`Zrok`](https://zrok.io/) since it's open-source and offers a fast and efficient SaaS implementation with 5Gb of traffic free per day which works on all platforms.**
+> There are many ways you can expose the application to the internet, This guide instructs on setting it up with **[`Zrok`](https://zrok.io/) since it's open-source and offers a fast and efficient SaaS implementation with 5Gb of traffic free per day which works on all platforms.**
 
 ### Self Hosting (Optional)
 > Zrok also **offers you the ability to run a completely self-hosted version of the Zrok application if you don't want to use the SaaS**. Since the free quota of 5Gb per day should be enough for most users, and for the sake of simplicity, **this guide instructs you on running the SaaS pre-configured version. If you'd like to set up the self-hosted version on your own you can access their [`Self Hosting Guides`](https://docs.zrok.io/docs/category/self-hosting/)**
