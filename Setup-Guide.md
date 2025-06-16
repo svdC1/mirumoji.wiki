@@ -1,4 +1,5 @@
 # Overview
+
 This guide will help you get the Mirumoji application running on your system.
 
 ## **System Prerequisites**
@@ -32,6 +33,7 @@ This guide will help you get the Mirumoji application running on your system.
 ## Option 1
 
 ### 1 - **Download the Launcher**
+
 >   *   Download the executable for your operating system and place somewhere convenient
 >       *   **Windows:** [`mirumoji-launcher-windows.exe`](https://github.com/svdC1/mirumoji/releases/latest/download/mirumoji-launcher-windows.exe)
 >       *   **macOS:** [`mirumoji-launcher-macos`](https://github.com/svdC1/mirumoji/releases/latest/download/mirumoji-launcher-macos)
@@ -39,6 +41,7 @@ This guide will help you get the Mirumoji application running on your system.
 
 
 ### 2 - **Make the Launcher Executable (macOS and Linux only)**
+
 >   *   **macOS:**
 >        1.  Open the Terminal application.
 >        2.  Navigate to the directory where you saved the launcher. For example, if it's on your Desktop:
@@ -58,6 +61,7 @@ This guide will help you get the Mirumoji application running on your system.
 >            ```
 
 ### 3 - **Configure `.env` File**
+
 >    The Mirumoji application requires a `.env` file to be present in the same folder as the `launcher`.
 
 >    This file stores your API keys. The launcher will check for this file and the required keys based on your choices.
@@ -74,6 +78,7 @@ This guide will help you get the Mirumoji application running on your system.
 >        ```
 
 ### 4 - **Run the Launcher**
+
 >    *   **Windows:**
 >        1.  Open Command Prompt or PowerShell.
 >        2.  Navigate to the directory where you saved `mirumoji-launcher-windows.exe`.
@@ -94,6 +99,7 @@ This guide will help you get the Mirumoji application running on your system.
 >            ```
 
 ### 5 - **Follow On-Screen Instructions**
+
 >    The launcher will guide you through the rest of the setup process:
 >    *   It will clone the main Mirumoji application files into a `mirumoji_workspace` folder.
 >    *   It will ask if you want to build Docker images locally or use pre-built ones.
@@ -103,30 +109,41 @@ This guide will help you get the Mirumoji application running on your system.
 
 
 ### 6 - **Starting Services**
+
 >    Once configured, the launcher will start the Mirumoji Docker services.
 
 ### 7 - **Managing Services**
+
 > After services have started you can manage them in the `Containers` section of your Docker Desktop application.
 ---
 
 ## Option 2
 
 ### 1 - **Clone Repository**
+
 >    ```bash
 >    git clone https://github.com/svdC1/mirumoji.git
->    cd mirumoji 
 >    ```
 
-### 2 -  **Install Dependencies**
+### 2 - Navigate to CLI Folder
+
+>    ```bash
+>    cd mirumoji/apps/cli
+>    ```
+
+### 3 -  **Install Dependencies**
+
 >    Install the necessary Python packages:
 >    ```bash
 >    pip install -r requirements.txt
 >    ```
 
-### 3 - **Configure `.env` File**
+### 4 - **Configure `.env` File**
+
 > See [`Step 3`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#3---configure-env-file) of [`Option 1`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#option-1).
 
-### 4 - **Run the Launcher Script**
+### 5 - **Run the Launcher Script**
+
 >    ```bash
 >    python launcher.py launch
 >    ```
