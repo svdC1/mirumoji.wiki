@@ -16,4 +16,4 @@
 
 > The launcher CLI code is located at the [`apps/cli`](https://github.com/svdC1/mirumoji/tree/v2.0.0/apps/cli) folder of the repository.
 
-> You can find the GitHub Action Workflow file which packages the executables for the CLI [`Here`](https://github.com/svdC1/mirumoji/blob/v2.0.0/.github/workflows/buil_release.yaml)
+> You can find the GitHub Action Workflow file which packages the executables for the CLI [`Here`](https://github.com/svdC1/mirumoji/blob/v2.0.0/.github/workflows/build_release.yaml)
