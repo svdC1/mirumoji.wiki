@@ -119,33 +119,23 @@ This guide will help you get the Mirumoji application running on your system.
 
 ## Option 2
 
-### 1 - **Clone Repository**
+### 1 -  **Install Dependencies**
 
+>    Install the [`mirumoji python package`](https://pypi.org/project/mirumoji/)
 >    ```bash
->    git clone https://github.com/svdC1/mirumoji.git
+>    pip install mirumoji
 >    ```
 
-### 2 - Navigate to CLI Folder
-
->    ```bash
->    cd mirumoji/apps/cli
->    ```
-
-### 3 -  **Install Dependencies**
-
->    Install the necessary Python packages:
->    ```bash
->    pip install -r requirements.txt
->    ```
-
-### 4 - **Configure `.env` File**
+### 2 - **Configure `.env` File**
 
 > See [`Step 3`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#3---configure-env-file) of [`Option 1`](https://github.com/svdC1/mirumoji/wiki/Setup-Guide#option-1).
 
-### 5 - **Run the Launcher Script**
+### 3 - **Run the Launcher Script**
+
+> In the same python environment you installed the mirumoji package run
 
 >    ```bash
->    python launcher.py launch
+>    mirumoji launch
 >    ```
 
 ---
