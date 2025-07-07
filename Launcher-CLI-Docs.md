@@ -38,6 +38,48 @@
 > `--no-clear` &rarr; To stop clearing the terminal screen after each stage during command execution. Default behavior is to clear the screen to avoid clutter.
 
 ---
+### `launch-local`
+> Launches the Docker Compose application using previously built local images
+
+#### Steps Performed
+
+> - Verifies options which were not passed as options flags.
+>
+> - Clones the mirumoji repository into a `mirumoji_workspace` inside the directory in which the command is run.
+>
+> - Confirms existence of `.env` file inside the directory in which the command is run and checks presence of required API keys.
+>
+> - Extracts the Local IPv4 of the machine running the command in order to create certificates for serving over HTTPS.
+>
+> - Starts Docker Compose Application using the correct `docker-compose.yaml` file according to options.
+>
+> - Prints Local and LAN web addresses where the application is running.
+
+#### Options
+
+> `--gpu / --cpu` &rarr; Whether to run the GPU version (`--gpu`), or CPU (`--cpu`) version of the application
+
+> `--no-clear` &rarr; To stop clearing the terminal screen after each stage during command execution. Default behavior is to clear the screen to avoid clutter.
+
+---
+### `build`
+> Builds images locally without running the application
+
+#### Steps Performed
+
+> - Verifies options which were not passed as options flags.
+>
+> - Clones the mirumoji repository into a `mirumoji_workspace` inside the directory in which the command is run.
+>
+> - Runs Docker Build according to specified options
+
+#### Options
+
+> `--gpu / --cpu` &rarr; Whether to build the GPU version (`--gpu`), or CPU (`--cpu`) version of the application
+
+> `--no-clear` &rarr; To stop clearing the terminal screen after each stage during command execution. Default behavior is to clear the screen to avoid clutter.
+
+---
 
 ### `shutdown`
 > Stops the Docker Compose Application
