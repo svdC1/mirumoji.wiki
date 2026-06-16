@@ -1,0 +1,1 @@
+Please refer to the [`Documentation Website`](https://svdc1.github.io/mirumoji/docs)
